@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compilador C# Mobile</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            height: 95vh;
+        }
+        h2 {
+            margin-top: 0;
+            font-size: 1.2rem;
+            color: #569cd6;
+        }
+        textarea {
+            width: 100%;
+            height: 40vh;
+            background-color: #252526;
+            color: #d4d4d4;
+            border: 1px solid #3f3f46;
+            border-radius: 4px;
+            padding: 10px;
+            font-family: monospace;
+            font-size: 14px;
+            resize: none;
+        }
+        button {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #0e639c;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:active {
+            background-color: #1177bb;
+        }
+        pre {
+            background-color: #2d2d2d;
+            padding: 10px;
+            border-radius: 4px;
+            flex-grow: 1;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 13px;
+            border: 1px solid #3f3f46;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Editor C#</h2>
+    <!-- Área onde o usuário digita o código C# -->
+    <textarea id="codeEditor" placeholder="// Digite seu código C# aqui...
+using System;
+
+class Program {
+    static void Main() {
+        Console.WriteLine(""Olá do C#!"");
+    }
+}"></textarea>
+
+    <button onclick="enviarCodigo()">Executar Código</button>
+
+    <h2>Saída / Resultado:</h2>
+    <pre id="output">Aguardando execução...</pre>
+
+    <script>
+        async function enviarCodigo() {
+            const codigo = document.getElementById('codeEditor').value;
+            const outputElement = document.getElementById('output');
+            
+            outputElement.innerText = "Compilando...";
+
+            try {
+                // Faz a requisição POST para o endpoint /compile do seu servidor ASP.NET Core
+                const resposta = await fetch('/compile', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ code: codigo })
+                });
+
+                const resultado = await resposta.json();
+                
+                // Exibe o retorno enviado pelo servidor
+                outputElement.innerText = resultado.output || "Sem retorno.";
+            } catch (erro) {
+                outputElement.innerText = "Erro ao conectar com o servidor: " + erro;
+            }
+        }
+    </script>
+
+</body>
+</html>
